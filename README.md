@@ -1,3 +1,4 @@
+FinOpsFlow helps track cloud costs, analyze spending, and find ways to save money using data analytics.
 # FinOpsFlow - Cloud Cost Dashboard
 
 A simple dashboard to track daily cloud costs and show which service is spending more.
