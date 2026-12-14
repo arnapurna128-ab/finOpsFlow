@@ -12,3 +12,5 @@ st.bar_chart(df.groupby('team')['cost'].sum())
 st.bar_chart(df.groupby('service')['cost'].sum())
 st.line_chart(df.groupby('month')['cost'].sum())
 st.dataframe(df)
+if df['cost'].sum() > 10000:
+    st.warning("Alert! Total cost is too high!")
