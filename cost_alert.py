@@ -1,4 +1,4 @@
-# Day 4 - Cost Forecast
+# Day 5 - Save Cost Report to File
 
 def check_budget(spent, budget):
     percent_used = (spent / budget) * 100
@@ -10,7 +10,7 @@ def check_budget(spent, budget):
     else:
         return f"SAFE: Used {percent_used:.1f}% - Spent {spent} / Budget {budget}"
 
-# Day 3 - Multi-service
+# Multi-service
 services = {
     "EC2": 450,
     "S3": 200,
@@ -27,10 +27,10 @@ for service, cost in services.items():
 
 print("-------------------------")
 print(f"Total Spent: ${total_spent} / Budget: ${budget}")
-print(check_budget(total_spent, budget))
+status = check_budget(total_spent, budget)
+print(status)
 
-# Day 4 - Forecast for full month
-# Assume today is Day 10 of 30 days
+# Forecast
 days_passed = 10
 days_in_month = 30
 daily_average = total_spent / days_passed
@@ -41,6 +41,20 @@ print(f"Daily Average: ${daily_average:.1f}")
 print(f"Forecasted Month-End Total: ${forecasted_total:.1f}")
 
 if forecasted_total > budget:
-    print(f"ALERT: Forecast ${forecasted_total:.1f} will EXCEED budget ${budget}!")
+    forecast_msg = f"ALERT: Forecast ${forecasted_total:.1f} will EXCEED budget ${budget}!"
 else:
-    print(f"GOOD: Forecast ${forecasted_total:.1f} is within budget ${budget}")
+    forecast_msg = f"GOOD: Forecast ${forecasted_total:.1f} is within budget ${budget}"
+print(forecast_msg)
+
+# Day 5 - Save report to file
+with open("cost_report.txt", "w") as file:
+    file.write("=== FinOps Cost Report ===\n")
+    for service, cost in services.items():
+        file.write(f"{service}: ${cost}\n")
+    file.write(f"Total Spent: ${total_spent} / Budget: ${budget}\n")
+    file.write(f"Status: {status}\n")
+    file.write(f"Forecasted Total: ${forecasted_total:.1f}\n")
+    file.write(f"{forecast_msg}\n")
+
+print("-------------------------")
+print("Report saved to cost_report.txt")
