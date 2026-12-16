@@ -1,4 +1,4 @@
-# Day 5 - Save Cost Report to File
+# Day 6 - Most Expensive Service + Per-Service Alert
 
 def check_budget(spent, budget):
     percent_used = (spent / budget) * 100
@@ -17,12 +17,20 @@ services = {
     "RDS": 350
 }
 
+# Day 6 - Budget for each service
+service_budgets = {
+    "EC2": 400,
+    "S3": 300,
+    "RDS": 300
+}
+
 budget = 1000
 total_spent = 0
 
 print("--- Service Wise Cost ---")
 for service, cost in services.items():
-    print(f"{service}: ${cost}")
+    print(f"{service}: ${cost} / Budget: ${service_budgets[service]}")
+    print(check_budget(cost, service_budgets[service]))
     total_spent += cost
 
 print("-------------------------")
@@ -46,15 +54,21 @@ else:
     forecast_msg = f"GOOD: Forecast ${forecasted_total:.1f} is within budget ${budget}"
 print(forecast_msg)
 
-# Day 5 - Save report to file
+# Day 6 - Find most expensive service
+most_expensive = max(services, key=services.get)
+print("-------------------------")
+print(f"Most Expensive Service: {most_expensive} - ${services[most_expensive]}")
+print(f"Tip: Check {most_expensive} first to save money!")
+
+# Save report to file
 with open("cost_report.txt", "w") as file:
     file.write("=== FinOps Cost Report ===\n")
     for service, cost in services.items():
-        file.write(f"{service}: ${cost}\n")
+        file.write(f"{service}: ${cost} / Budget: ${service_budgets[service]}\n")
     file.write(f"Total Spent: ${total_spent} / Budget: ${budget}\n")
     file.write(f"Status: {status}\n")
     file.write(f"Forecasted Total: ${forecasted_total:.1f}\n")
     file.write(f"{forecast_msg}\n")
+    file.write(f"Most Expensive: {most_expensive} - ${services[most_expensive]}\n")
 
-print("-------------------------")
 print("Report saved to cost_report.txt")
