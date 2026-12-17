@@ -16,3 +16,5 @@ if df['cost'].sum() > 10000:
     st.warning("Alert! Total cost is too high!")
     st.subheader("Cost by Month")
 st.bar_chart(df.groupby('month')['cost'].sum())
+st.subheader("Cost by Service")
+st.bar_chart(df.groupby('service')['cost'].sum())
