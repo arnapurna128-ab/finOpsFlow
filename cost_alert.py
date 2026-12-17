@@ -1,4 +1,6 @@
-# Day 6 - Most Expensive Service + Per-Service Alert
+# Day 7 - Savings Suggestions + Date
+
+from datetime import date
 
 def check_budget(spent, budget):
     percent_used = (spent / budget) * 100
@@ -10,14 +12,12 @@ def check_budget(spent, budget):
     else:
         return f"SAFE: Used {percent_used:.1f}% - Spent {spent} / Budget {budget}"
 
-# Multi-service
 services = {
     "EC2": 450,
     "S3": 200,
     "RDS": 350
 }
 
-# Day 6 - Budget for each service
 service_budgets = {
     "EC2": 400,
     "S3": 300,
@@ -26,7 +26,9 @@ service_budgets = {
 
 budget = 1000
 total_spent = 0
+today = date.today()
 
+print(f"Date: {today}")
 print("--- Service Wise Cost ---")
 for service, cost in services.items():
     print(f"{service}: ${cost} / Budget: ${service_budgets[service]}")
@@ -54,15 +56,28 @@ else:
     forecast_msg = f"GOOD: Forecast ${forecasted_total:.1f} is within budget ${budget}"
 print(forecast_msg)
 
-# Day 6 - Find most expensive service
+# Most expensive
 most_expensive = max(services, key=services.get)
 print("-------------------------")
 print(f"Most Expensive Service: {most_expensive} - ${services[most_expensive]}")
-print(f"Tip: Check {most_expensive} first to save money!")
 
-# Save report to file
+# Day 7 - Savings Suggestions
+print("-------------------------")
+print("--- Savings Suggestions ---")
+if most_expensive == "EC2":
+    print("1. Stop EC2 instances at night / weekends")
+    print("2. Use Reserved Instances for EC2 - save up to 40%")
+    print("3. Right-size EC2 - check if instance is too big")
+elif most_expensive == "RDS":
+    print("1. Stop RDS when not in use")
+    print("2. Use Reserved RDS instances")
+else:
+    print("1. Delete old S3 versions and unused buckets")
+    print("2. Move old files to S3 Glacier")
+
+# Save report
 with open("cost_report.txt", "w") as file:
-    file.write("=== FinOps Cost Report ===\n")
+    file.write(f"=== FinOps Cost Report - {today} ===\n")
     for service, cost in services.items():
         file.write(f"{service}: ${cost} / Budget: ${service_budgets[service]}\n")
     file.write(f"Total Spent: ${total_spent} / Budget: ${budget}\n")
