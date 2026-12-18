@@ -1,4 +1,4 @@
-# Day 7 - Savings Suggestions + Date
+# Day 8 - Visual Bar Chart + Savings Estimate
 
 from datetime import date
 
@@ -61,7 +61,7 @@ most_expensive = max(services, key=services.get)
 print("-------------------------")
 print(f"Most Expensive Service: {most_expensive} - ${services[most_expensive]}")
 
-# Day 7 - Savings Suggestions
+# Savings Suggestions
 print("-------------------------")
 print("--- Savings Suggestions ---")
 if most_expensive == "EC2":
@@ -75,6 +75,21 @@ else:
     print("1. Delete old S3 versions and unused buckets")
     print("2. Move old files to S3 Glacier")
 
+# Day 8 - Visual Bar Chart
+print("-------------------------")
+print("--- Cost Visual Chart ---")
+for service, cost in services.items():
+    bars = "#" * int(cost / 20)
+    print(f"{service:5} | {bars} ${cost}")
+
+# Day 8 - Savings Estimate (20% saving on most expensive)
+possible_saving = services[most_expensive] * 0.20
+new_total = total_spent - possible_saving
+print("-------------------------")
+print(f"If we save 20% on {most_expensive}, we save: ${possible_saving:.1f}")
+print(f"New Total would be: ${new_total:.1f} / Budget: ${budget}")
+print(check_budget(new_total, budget))
+
 # Save report
 with open("cost_report.txt", "w") as file:
     file.write(f"=== FinOps Cost Report - {today} ===\n")
@@ -85,5 +100,7 @@ with open("cost_report.txt", "w") as file:
     file.write(f"Forecasted Total: ${forecasted_total:.1f}\n")
     file.write(f"{forecast_msg}\n")
     file.write(f"Most Expensive: {most_expensive} - ${services[most_expensive]}\n")
+    file.write(f"Possible Saving (20% on {most_expensive}): ${possible_saving:.1f}\n")
+    file.write(f"New Total After Saving: ${new_total:.1f}\n")
 
 print("Report saved to cost_report.txt")
