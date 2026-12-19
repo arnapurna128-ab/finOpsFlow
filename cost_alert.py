@@ -1,4 +1,4 @@
-# Day 8 - Visual Bar Chart + Savings Estimate
+# Day 9 - Cost Health Score + Alert History
 
 from datetime import date
 
@@ -75,20 +75,38 @@ else:
     print("1. Delete old S3 versions and unused buckets")
     print("2. Move old files to S3 Glacier")
 
-# Day 8 - Visual Bar Chart
+# Visual Bar Chart
 print("-------------------------")
 print("--- Cost Visual Chart ---")
 for service, cost in services.items():
     bars = "#" * int(cost / 20)
     print(f"{service:5} | {bars} ${cost}")
 
-# Day 8 - Savings Estimate (20% saving on most expensive)
+# Savings Estimate
 possible_saving = services[most_expensive] * 0.20
 new_total = total_spent - possible_saving
 print("-------------------------")
 print(f"If we save 20% on {most_expensive}, we save: ${possible_saving:.1f}")
 print(f"New Total would be: ${new_total:.1f} / Budget: ${budget}")
 print(check_budget(new_total, budget))
+
+# Day 9 - Cost Health Score
+percent_used = (total_spent / budget) * 100
+if percent_used < 70:
+    health_score = 90
+    health_status = "EXCELLENT"
+elif percent_used < 90:
+    health_score = 70
+    health_status = "GOOD"
+elif percent_used < 100:
+    health_score = 50
+    health_status = "WARNING"
+else:
+    health_score = 30
+    health_status = "POOR"
+
+print("-------------------------")
+print(f"Cost Health Score: {health_score}/100 - {health_status}")
 
 # Save report
 with open("cost_report.txt", "w") as file:
@@ -102,5 +120,11 @@ with open("cost_report.txt", "w") as file:
     file.write(f"Most Expensive: {most_expensive} - ${services[most_expensive]}\n")
     file.write(f"Possible Saving (20% on {most_expensive}): ${possible_saving:.1f}\n")
     file.write(f"New Total After Saving: ${new_total:.1f}\n")
+    file.write(f"Health Score: {health_score}/100 - {health_status}\n")
+
+# Day 9 - Alert History Log (append, not overwrite)
+with open("alert_history.txt", "a") as history:
+    history.write(f"{today} | Total: ${total_spent} | {status} | Health: {health_score}/100\n")
 
 print("Report saved to cost_report.txt")
+print("Alert saved to alert_history.txt")
