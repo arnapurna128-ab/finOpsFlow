@@ -13,3 +13,5 @@ A simple dashboard to track daily cloud costs and show which service is spending
 - Daily cost tracking
 - Service-wise cost comparison
 - Day 2 Update: Team collaboration started
+## Update - 22 Dec
+Final check for Mid Review done.

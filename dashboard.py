@@ -6,7 +6,6 @@ st.set_page_config(page_title="FinOpsFlow", layout="wide")
 st.title("FinOpsFlow - Cloud Cost Intelligence")
 st.write("Team Lead: Arnapurna Dash | Team: Pradeep, Bhanu Prakash, Sevanthi")
 
-<<<<<<< HEAD
 file = Path(__file__).parent / "data" / "cloud_cost_cleaned.csv"
 if not file.exists():
     st.error("cloud_cost.csv file not found! Please run generate_data.py first.")
@@ -83,18 +82,3 @@ st.dataframe(filtered_df.sort_values("cost", ascending=False).head(5))
 
 st.subheader("Filtered Data")
 st.dataframe(filtered_df)
-=======
-st.metric("Total Cloud Cost", f"Rs {df['cost'].sum():,}")
-st.metric("Avg Cost per Customer", f"Rs {df['cost_per_customer'].mean():.2f}")
-st.subheader("Cost by Team")
-st.bar_chart(df.groupby('team')['cost'].sum())
-st.bar_chart(df.groupby('service')['cost'].sum())
-st.line_chart(df.groupby('month')['cost'].sum())
-st.dataframe(df)
-if df['cost'].sum() > 10000:
-    st.warning("Alert! Total cost is too high!")
-    st.subheader("Cost by Month")
-st.bar_chart(df.groupby('month')['cost'].sum())
-st.subheader("Cost by Service")
-st.bar_chart(df.groupby('service')['cost'].sum())
->>>>>>> 5d6cb9792fcbf3d1609a1738ed96079bd5797c18
