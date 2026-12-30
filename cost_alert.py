@@ -13,6 +13,23 @@ def check_budget(spent, budget):
     else:
         return f"SAFE: Used {percent_used:.1f}% - Spent {spent} / Budget {budget}"
 
+def compare_months(current_total):
+    print("-------------------------")
+    print("--- Multi-Month Comparison ---")
+    last_month = {"EC2": 420, "S3": 180, "RDS": 310}
+    last_total = sum(last_month.values())
+    diff = current_total - last_total
+    percent = (diff / last_total) * 100
+    print(f"Last Month Total : ${last_total}")
+    print(f"This Month Total : ${current_total}")
+    if diff > 0:
+        print(f"Cost INCREASED by ${diff} ({percent:.1f}%) - Alert!")
+    elif diff < 0:
+        print(f"Cost DECREASED by ${abs(diff)} ({abs(percent):.1f}%) - Good saving!")
+    else:
+        print("Cost is same as last month")
+    return diff
+
 def main():
     services = {"EC2": 450, "S3": 200, "RDS": 350}
     service_budgets = {"EC2": 400, "S3": 300, "RDS": 300}
@@ -32,7 +49,6 @@ def main():
     status = check_budget(total_spent, budget)
     print(status)
 
-    # Forecast
     daily_average = total_spent / 10
     forecasted_total = daily_average * 30
     print("-------------------------")
@@ -41,7 +57,6 @@ def main():
     forecast_msg = f"ALERT: Forecast ${forecasted_total:.1f} will EXCEED budget ${budget}!" if forecasted_total > budget else f"GOOD: Forecast ${forecasted_total:.1f} is within budget ${budget}"
     print(forecast_msg)
 
-    # Most expensive + suggestions
     most_expensive = max(services, key=services.get)
     print("-------------------------")
     print(f"Most Expensive Service: {most_expensive} - ${services[most_expensive]}")
@@ -57,13 +72,11 @@ def main():
         print("1. Delete old S3 versions and unused buckets")
         print("2. Move old files to S3 Glacier")
 
-    # Chart
     print("-------------------------")
     print("--- Cost Visual Chart ---")
     for service, cost in services.items():
         print(f"{service:5} | {'#' * int(cost / 20)} ${cost}")
 
-    # Savings estimate
     possible_saving = services[most_expensive] * 0.20
     new_total = total_spent - possible_saving
     print("-------------------------")
@@ -71,7 +84,6 @@ def main():
     print(f"New Total would be: ${new_total:.1f} / Budget: ${budget}")
     print(check_budget(new_total, budget))
 
-    # Health score
     percent_used = (total_spent / budget) * 100
     if percent_used < 70:
         health_score, health_status = 90, "EXCELLENT"
@@ -84,7 +96,8 @@ def main():
     print("-------------------------")
     print(f"Cost Health Score: {health_score}/100 - {health_status}")
 
-    # Save report + history
+    compare_months(total_spent)
+
     with open("cost_report.txt", "w") as file:
         file.write(f"=== FinOps Cost Report - {today} ===\n")
         for service, cost in services.items():
