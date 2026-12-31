@@ -30,6 +30,17 @@ def compare_months(current_total):
         print("Cost is same as last month")
     return diff
 
+def department_cost(total_spent):
+    print("-------------------------")
+    print("--- Department-wise Cost ---")
+    departments = {"Engineering": 0.50, "Data": 0.30, "Marketing": 0.20}
+    for dept, share in departments.items():
+        cost = total_spent * share
+        print(f"{dept}: ${cost:.1f} ({share*100:.0f}%)")
+    highest = max(departments, key=departments.get)
+    print(f"Highest Spending Department: {highest}")
+    return departments
+
 def main():
     services = {"EC2": 450, "S3": 200, "RDS": 350}
     service_budgets = {"EC2": 400, "S3": 300, "RDS": 300}
@@ -97,6 +108,7 @@ def main():
     print(f"Cost Health Score: {health_score}/100 - {health_status}")
 
     compare_months(total_spent)
+    department_cost(total_spent)
 
     with open("cost_report.txt", "w") as file:
         file.write(f"=== FinOps Cost Report - {today} ===\n")
