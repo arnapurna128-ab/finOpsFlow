@@ -16,3 +16,10 @@ streamlit run dashboard.py
 
 ## Conclusion
 This project helps companies reduce unnecessary cloud spending and plan their monthly budget better.
+## Project Learning Summary - 1 January 2027
+
+- Learned how companies track and control AWS, Azure and GCP cloud spending
+- Understood important FinOps terms like unit economics and cost per customer
+- Improved Python skills in Pandas, data cleaning and Streamlit dashboard building
+- Learned GitHub daily commit workflow and proper project documentation writing
+- This internship project helped me understand real industry cloud cost problems
